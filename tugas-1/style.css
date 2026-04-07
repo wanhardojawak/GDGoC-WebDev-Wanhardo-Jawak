@@ -1,0 +1,369 @@
+/*  CSS Variables ── */
+:root {
+    --bg:        #000000;
+    --surface:   #161b22;
+    --surface-2: #21262d;
+    --border:    #a6a1a1;
+    --accent:    #f0b429;
+    --accent-dk: #c98f00;
+    --text:      #e6edf3;
+    --text-muted:#8b949e;
+    --green:     #3fb950;
+    --red:       #f85149;
+    --radius:    10px;
+}
+
+/*  Reset  */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/*  Header  */
+.site-header {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 1.5rem 2.5rem;
+}
+
+.header-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Label kecil di atas judul */
+.header-label {
+    display: inline-block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(240, 180, 41, 0.1);
+    border: 1px solid rgba(240, 180, 41, 0.3);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.site-header h1 {
+    font-family: "Syne", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+    color: var(--text);
+}
+
+/* Kata miring pada <em> dalam judul diberi warna aksen */
+.site-header h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.tagline {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* Dekorasi lingkaran besar di kanan header */
+.header-deco {
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 40px solid rgba(240, 180, 41, 0.06);
+    pointer-events: none;
+}
+
+/*  Container  */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+/*  Two-column grid  */
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .grid-two { grid-template-columns: 1fr; }
+}
+
+/*  Card  */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+}
+
+.card:hover {
+    border-color: rgb(215, 169, 20);
+}
+
+.card h2 {
+    font-family: "Syne", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+    color: var(--text);
+}
+
+.card p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+    line-height: 2;
+}
+
+.card ul li::marker {
+    color: var(--accent);
+}
+
+/* Card form tidak punya margin-bottom*/
+.card--form {
+    margin-bottom: 1.25rem;
+}
+
+/* Form  */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Baris dua kolom di dalam form */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group-inline {
+    justify-content: center;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.55rem 0.75rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.15);
+}
+
+select option {
+    background: var(--surface-2);
+}
+
+/* Custom checkbox */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding-top: 1.6rem; 
+}
+
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-2);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #0d1117;
+    font-weight: 800;
+}
+
+/*  Button  */
+.btn-primary {
+    align-self: flex-start;
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.6rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.btn-primary:hover  { background: var(--accent-dk); }
+.btn-primary:active { transform: scale(0.97); }
+
+/*Messages  */
+.message        { margin: 0; font-size: 0.85rem; }
+.message.error   { color: var(--red); }
+.message.success { color: var(--green); }
+.empty-state    { color: var(--text-muted); font-style: italic; font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* Participants header */
+.participants-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+.participants-header h2 { margin: 0; }
+
+.badge {
+    background: var(--accent);
+    color: #0d1117;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    min-width: 1.5rem;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Participants list  */
+.participants-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.participants-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    animation: slideIn 0.22s ease;
+}
+
+.participants-list li:last-child { border-bottom: none; }
+
+.timestamp {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin-left: 0.5rem;
+}
+
+/* Level tag */
+.level-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    margin-left: 0.4rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.level-tag.beginner     { background: rgba(63,185,80,0.12);  color: #3fb950; }
+.level-tag.intermediate { background: rgba(240,180,41,0.12); color: #f0b429; }
+.level-tag.advanced     { background: rgba(248,81,73,0.12);  color: #f85149; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+}
+
+.site-footer strong {
+    color: var(--accent);
+}

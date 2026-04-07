@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDGoC ITS – Event Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="header-label">GDGoC ITS</span>
+            <h1>Web Foundations<br><em>Workshop</em></h1>
+            <p class="tagline">Learn HTML, CSS, and JavaScript by building a real mini project.</p>
+        </div>
+        <div class="header-deco" aria-hidden="true"></div>
+    </header>
+
+    <main class="container">
+
+        <!--  About + Topics -->
+        <div class="grid-two">
+            <section class="card">
+                <h2>About the Event</h2>
+                <p>In this session, we will learn web fundamentals and build a small event registration page using HTML, CSS, and JavaScript.</p>
+            </section>
+
+            <section class="card">
+                <h2>Topics Covered</h2>
+                <ul>
+                    <li>HTML: basic structure and semantic elements</li>
+                    <li>CSS: selectors, layout, and styling</li>
+                    <li>JavaScript: DOM, events, functions, and arrays</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="card card--form">
+            <h2>Event Registration</h2>
+
+            <form id="registration-form" class="form">
+                <!-- Input name & email  -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input id="name" name="name" type="text" placeholder="Enter your name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Enter your email" required />
+                    </div>
+                </div>
+
+                <!-- Select level & checkbox  -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="level">Experience Level</label>
+                        <select id="level" name="level">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-group-inline">
+                        <label for="join-wa" class="checkbox-label">
+                            <input id="join-wa" name="join-wa" type="checkbox" />
+                            <span class="checkmark"></span>
+                            Join WhatsApp group
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Register →</button>
+
+                <p id="error-message" class="message error"></p>
+                <p id="success-message" class="message success"></p>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="participants-header">
+                <h2>Registered Participants</h2>
+                <span id="participant-count" class="badge">0</span>
+            </div>
+            <ul id="participants-list" class="participants-list">
+                <!-- Filled by JavaScript -->
+            </ul>
+            <p id="empty-message" class="message empty-state">No participants yet. Be the first to register!</p>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Built by <strong>Wanhardo Jawak</strong> · GDGoC ITS Web Foundations</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
